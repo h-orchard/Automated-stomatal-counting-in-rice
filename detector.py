@@ -3,7 +3,6 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 from inference_sdk import InferenceHTTPClient, InferenceConfiguration
 
-
 # Define models based on plant species
 MODELS = {
     "Rice": "hannahs-workspace-qpks8/automated-stomatal-counting-400x-o2a7k-3-yolo11s-seg-t1",
@@ -11,7 +10,7 @@ MODELS = {
 }
 
 # Define crop coordinates (left, top, right, bottom)
-# I drew a rectangle over the section of my images that were most often in focus to calculate these coordinates
+## I drew a rectangle over the section of my images that were most often in focus to calculate these coordinates
 LEFT = 0.2266
 RIGHT = 0.8176
 TOP = 0
@@ -96,7 +95,6 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
         })
 
     return rows
-
 
 # Bridge so app.py can call process_single_image()
 def process_single_image(api_key, image_bytes, filename, image_width_mm, plant_type="Rice", confidence=0.15, edge_margin=1):
