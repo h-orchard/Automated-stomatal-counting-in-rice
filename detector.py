@@ -37,15 +37,17 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
     for filename, image_data in uploaded.items():
         # open the image
         image = Image.open(io.BytesIO(image_data)).convert("RGB")
-        w, h = image.size
+        w_px, h_px = image.size
 
         # only crop rice images; leave other specise images full-size (add alternative crops if needed)
         if plant_type == "Rice":
-            crop = image.crop((LEFT * w, TOP * h, RIGHT * w, BOTTOM * h))
-            area_mm2 = (RIGHT - LEFT) * (BOTTOM - TOP) * (h / w) * (image_width_mm ** 2)
+            crop = image.crop((LEFT * w_px, TOP * h_px, RIGHT * w_px, BOTTOM * h_px))
+            crop_w, crop_h = crop.size
+            mm_per_px = image_width_mm / width_px
+            area_mm2 = (crop_w * crop_h) * (mm_per_px ** 2)
         else:
             crop = image
-            area_mm2 = (h / w) * (image_width_mm ** 2)
+            area_mm2 = (height_px / width_px) * (image_width_mm ** 2)
 
         # run the model on the cropped image
         with CLIENT.use_configuration(config):
@@ -87,9 +89,6 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
 
         # count the stomata and calculate density
         stomate_count = len(predictions)
-        # box area(px) * ((image width(mm)/image width(px)^2)
-        area_px = (RIGHT - LEFT) * (BOTTOM - TOP)
-        area_mm2 = area_px * ((image_width_mm / w) ** 2)
         density = stomate_count / area_mm2
 
         # add the image name and count to the results
