@@ -10,7 +10,8 @@ MODELS = {
     "Wheat": "field-dino-training-set-400x-guard-cell-only/3"
 }
 
-# Define fractional crop coordinates (left, top, right, bottom)
+# Define crop coordinates (left, top, right, bottom)
+# I drew a rectangle over the section of my images that were most often in focus to calculate these coordinates
 LEFT = 0.2266
 RIGHT = 0.8176
 TOP = 0
@@ -24,9 +25,9 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
     )
 
     config = InferenceConfiguration(
-        # set confidence threshol for model: lower confidence -> more flase positive, higher confidence -> more missed stomates
+        # take the confidence threshold from the sidebar
         confidence_threshold=confidence,
-        # the initial model includes a crop which interferes with the later (better) crop so disable it
+        # the rice model includes a crop which interferes with the later (better) crop so disable it
         disable_preproc_static_crop=True
     )
 
@@ -38,7 +39,7 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
         image = Image.open(io.BytesIO(image_data)).convert("RGB")
         w, h = image.size
 
-        # only crop rice images; leave wheat images full-size
+        # only crop rice images; leave other specise images full-size (add alternative crops if needed)
         if plant_type == "Rice":
             crop = image.crop((LEFT * w, TOP * h, RIGHT * w, BOTTOM * h))
             area_mm2 = (RIGHT - LEFT) * (BOTTOM - TOP) * (h / w) * (image_width_mm ** 2)
@@ -86,7 +87,9 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
 
         # count the stomata and calculate density
         stomate_count = len(predictions)
-        area_mm2 = (RIGHT - LEFT) * (BOTTOM - TOP) * (h / w) * (image_width_mm ** 2)
+        # box area(px) * ((image width(mm)/image width(px)^2)
+        area_px = (RIGHT - LEFT) * (BOTTOM - TOP)
+        area_mm2 = area_px * ((image_width_mm / w) ** 2)
         density = stomate_count / area_mm2
 
         # add the image name and count to the results
