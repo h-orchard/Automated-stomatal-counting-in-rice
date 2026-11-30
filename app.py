@@ -96,6 +96,5 @@ if "results" in locals() and results:
             st.image(
                 r["annotated_image"],
                 # images are labeled with their file name and the stomatal count (change this to density if preferred)
-                caption=f"{r['image']}
-                stomate count: {r['stomate_count']}"
+                caption=f"{r['image']} /n stomate count: {r['stomate_count']}"
             )
