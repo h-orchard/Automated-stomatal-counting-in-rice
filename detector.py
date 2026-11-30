@@ -92,6 +92,7 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
             "image": filename,
             "stomate_count": stomate_count,
             "stomatal_density_per_mm2": round(density, 2),
+            "annotated_image": crop,
         })
 
     return rows
