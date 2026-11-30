@@ -5,22 +5,22 @@ import pandas as pd
 import streamlit as st
 from detector import process_single_image
 
-st.set_page_config(page_title="Rice Stomatal Density Calculator", layout="wide")
-st.title("Rice Stomatal Density Calculator")
-st.caption("Calculate rice stomatal density from ~400x images using YOLOv11 machine learning model")
+st.set_page_config(page_title="Stomatal Density Calculator", layout="wide")
+st.title("Stomatal Density Calculator")
+st.caption("Calculate stomatal density from ~400x images using YOLOv11 machine learning models")
 
 # --- Sidebar Settings ---
 st.sidebar.header("Configuration")
 
 plant_type = st.sidebar.selectbox(
-    "Plant species / Model type",
+    "Plant species",
     options=["Rice", "Wheat"]
 )
 
 api_key = st.sidebar.text_input(
     "Roboflow API Key",
     type="password",
-    help="Found in Roboflow Settings > API Keys"
+    help="Found in Roboflow Settings > API Keys (make a free Roboflow account at roboflow.com)"
 )
 
 image_width_mm = st.sidebar.number_input(
@@ -34,7 +34,7 @@ confidence = st.sidebar.slider(
     max_value=1.00,
     value=0.15,
     step=0.05,
-    help="Lower = less stringent (risk of false positives); Higher = stricter (risk of false negatives)"
+    help="Lower -> less stringent (risk of false positives); Higher -> stricter (risk of false negatives)"
 )
 
 edge_margin = st.sidebar.number_input(
@@ -42,10 +42,10 @@ edge_margin = st.sidebar.number_input(
     min_value=0.0,
     value=1.0,
     step=0.5,
-    help="Excludes stomates touching the image boarder"
+    help="Excludes stomates this close to the image boarder"
 )
 
-# --- Main Upload & Processing ---
+# --- Main upload and processing ---
 uploaded_files = st.file_uploader(
     "Upload Dino-lite microscope images",
     type=["bmp"],
@@ -68,7 +68,7 @@ if uploaded_files and api_key:
             for file in uploaded_files
         ]
 
-# --- Display Results & Downloads ---
+# --- Display results and downloads ---
 # build the summary table
 if "results" in locals() and results:
     df = pd.DataFrame([
@@ -87,12 +87,14 @@ if "results" in locals() and results:
     # csv download button
     st.download_button("Download Results CSV", df.to_csv(index=False), "stomatal_density.csv")
 
-    # Visual verification gallery
+    # visual verification gallery
     st.subheader("Labelled Image Inspection")
+    # number of images per row (make this lower if you want the images to appear larger)
     cols = st.columns(8)
     for idx, r in enumerate(results):
         with cols[idx % 8]:
             st.image(
                 r["annotated_image"],
+                # images are labeled with their file name and the stomatal count (change this to density if preferred)
                 caption=f"{r['image']} - Count: {r['stomate_count']})"
             )
