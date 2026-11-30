@@ -54,6 +54,7 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
             predictions = CLIENT.infer(crop, model_id=MODELS[plant_type])["predictions"]
 
         ## only keep stomates that are fully in the image - exclude stomates whose outer boxes touch the edge
+        crop_width, crop_height = crop.size
         whole_stomates = []
 
         for prediction in predictions:
@@ -90,12 +91,8 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
         rows.append({
             "image": filename,
             "stomate_count": stomate_count,
-            "crop_area_mm2": round(area_mm2, 6),
             "stomatal_density_per_mm2": round(density, 2),
-            "annotated_image": crop,
-            "annotated_bytes": img_buffer.getvalue(),
-            "labelled_filename": f"{Path(filename).stem}.png"
-        })
+)
 
     return rows
 
