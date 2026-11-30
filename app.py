@@ -90,9 +90,9 @@ if "results" in locals() and results:
     # visual verification gallery
     st.subheader("Labelled Image Inspection")
     # number of images per row (make this lower if you want the images to appear larger)
-    cols = st.columns(8)
+    cols = st.columns(5)
     for idx, r in enumerate(results):
-        with cols[idx % 8]:
+        with cols[idx % 5]:
             st.image(
                 r["annotated_image"],
                 # images are labeled with their file name and the stomatal count (change this to density if preferred)
