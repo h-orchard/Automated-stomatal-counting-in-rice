@@ -83,10 +83,6 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
                 width=3
             )
 
-        # save the labelled image to memory
-        img_buffer = io.BytesIO()
-        crop.save(img_buffer, format="PNG")
-
         # count the stomata and calculate density
         stomate_count = len(predictions)
         density = stomate_count / area_mm2
