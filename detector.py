@@ -95,3 +95,7 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
         })
 
     return rows
+
+# Bridge so app.py can call process_single_image()
+def process_single_image(api_key, image_bytes, filename, image_width_mm, plant_type="Rice", confidence=0.15, edge_margin=1):
+    return count_stomata({filename: image_bytes}, api_key, image_width_mm, plant_type, confidence, edge_margin)[0]
