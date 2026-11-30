@@ -47,7 +47,7 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
             area_mm2 = (crop_w * crop_h) * (mm_per_px ** 2)
         else:
             crop = image
-            area_mm2 = (height_px / width_px) * (image_width_mm ** 2)
+            area_mm2 = (h_px / w_px) * (image_width_mm ** 2)
 
         # run the model on the cropped image
         with CLIENT.use_configuration(config):
