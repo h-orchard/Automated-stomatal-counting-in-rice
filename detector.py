@@ -43,7 +43,7 @@ def count_stomata(uploaded, api_key, image_width_mm, plant_type="Rice", confiden
         if plant_type == "Rice":
             crop = image.crop((LEFT * w_px, TOP * h_px, RIGHT * w_px, BOTTOM * h_px))
             crop_w, crop_h = crop.size
-            mm_per_px = image_width_mm / width_px
+            mm_per_px = image_width_mm / w_px
             area_mm2 = (crop_w * crop_h) * (mm_per_px ** 2)
         else:
             crop = image
